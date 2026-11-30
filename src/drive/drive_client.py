@@ -27,7 +27,7 @@ def list_folders(service):
     folders, page_token = [], None
     while True:
         resp = service.files().list(
-            q="mimeType='application/vnd.google-apps.folder' and trashed=false", # mimeType carpeta, carpetas que no estén en papelera
+            q="'me' in owners and mimeType='application/vnd.google-apps.folder' and trashed=false", # mimeType carpeta, carpetas que no estén en papelera
             fields="nextPageToken, files(id, name, parents)", # Para cada archivo: id, nombre y carpetas padre []
             pageSize=1000, # 1000 datos de cada archivo por llamada
             pageToken=page_token,

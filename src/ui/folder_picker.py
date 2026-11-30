@@ -20,6 +20,7 @@ from src.drive.folder_tree import AmbiguousPathError, FolderTreeModel
 
 from .folder_explorer import FolderExplorer
 from .theme import DEFAULT_THEME, Theme
+from .icon import apply_window_icon
 
 #: Tamaño del modal, en píxeles.
 DIALOG_WIDTH = 700
@@ -47,6 +48,7 @@ class FolderPickerDialog(ctk.CTkToplevel):
         theme: Theme = DEFAULT_THEME,
     ):
         super().__init__(parent)
+        apply_window_icon(self)
 
         self._parent = parent
         self._theme = theme

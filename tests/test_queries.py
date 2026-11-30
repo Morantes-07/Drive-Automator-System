@@ -1,6 +1,6 @@
 """Pruebas para src.drive.queries."""
 
-from src.drive.queries import QUERY_OWNED, QUERY_SHARED
+from src.drive.queries import QUERY_OWNED
 
 
 def test_query_owned_solo_archivos_propios():
@@ -15,8 +15,3 @@ def test_query_owned_no_usa_filtros_que_la_api_rechaza():
     assert "sharedWithMe" not in QUERY_OWNED
     assert "shared =" not in QUERY_OWNED
 
-
-def test_query_shared_solo_archivos_compartidos():
-    assert "sharedWithMe = true" in QUERY_SHARED
-    assert "trashed = false" in QUERY_SHARED
-    assert "application/vnd.google-apps.folder" in QUERY_SHARED

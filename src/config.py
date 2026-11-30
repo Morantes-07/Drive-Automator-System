@@ -1,4 +1,4 @@
-# Permisos concedidos: Google Drive Completo y Google Sheetsclear
+# Permisos concedidos: Google Drive Completo y Google Sheets
 SCOPES = [
     "https://www.googleapis.com/auth/drive",
     "https://www.googleapis.com/auth/spreadsheets"

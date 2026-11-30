@@ -11,9 +11,3 @@ QUERY_OWNED = (
     "'me' in owners and trashed = false "
     "and mimeType != 'application/vnd.google-apps.folder'"
 )
-
-#: Archivos compartidos con el usuario (pendiente de integrar en el flujo).
-QUERY_SHARED = (
-    "sharedWithMe = true and trashed = false "
-    "and mimeType != 'application/vnd.google-apps.folder'"
-)

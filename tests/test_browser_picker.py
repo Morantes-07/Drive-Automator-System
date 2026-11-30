@@ -28,6 +28,23 @@ def dialog(tk_root):
         pass
 
 
+# -- icono ------------------------------------------------------------------
+def test_dialogo_aplica_el_icono_de_la_app(tk_root, monkeypatch):
+    llamadas = []
+    monkeypatch.setattr(
+        browser_picker,
+        "apply_window_icon",
+        lambda window: llamadas.append(window) or True,
+    )
+
+    widget = BrowserPickerDialog(tk_root, [SYSTEM_DEFAULT, CHROME])
+
+    try:
+        assert llamadas == [widget]
+    finally:
+        widget.destroy()
+
+
 # -- selección en el modal --------------------------------------------------
 def test_predeterminado_seleccionado_por_defecto(dialog):
     assert dialog._selected.get() == browser_picker.DEFAULT_KEY

@@ -7,6 +7,7 @@ import pytest
 from src.drive.drive_client import (
     FIELDS,
     create_folder,
+    list_folders,
     move_file,
 )
 
@@ -15,6 +16,25 @@ def test_fields_incluye_owners_parents_y_shared():
     assert "owners" in FIELDS
     assert "parents" in FIELDS
     assert "shared" in FIELDS
+
+
+def test_list_folders_filtra_solo_carpetas_propias():
+    service = MagicMock()
+    service.files.return_value.list.return_value.execute.return_value = {
+        "files": [
+            {"id": "propia", "name": "Propia", "parents": ["root"]},
+        ]
+    }
+
+    folders = list_folders(service)
+
+    assert folders == [
+        {"id": "propia", "name": "Propia", "parents": ["root"]}
+    ]
+    params = service.files.return_value.list.call_args.kwargs
+    assert "'me' in owners" in params["q"]
+    assert "mimeType='application/vnd.google-apps.folder'" in params["q"]
+    assert "trashed=false" in params["q"]
 
 
 def test_create_folder_llama_a_la_api():

@@ -270,7 +270,7 @@ class AccountsTab(ctk.CTkFrame):
         )
         self.tree.heading("nombre", text="Cuenta", anchor="w")
         self.tree.heading("correo", text="Correo", anchor="w")
-        self.tree.heading("proyecto", text="Proyecto", anchor="w")
+        self.tree.heading("proyecto", text="Proyecto en Drive", anchor="w")
         self.tree.heading("estado", text="Estado", anchor="w")
         self.tree.heading("ultimo", text="Último uso", anchor="w")
         self.tree.column(

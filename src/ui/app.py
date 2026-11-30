@@ -642,9 +642,9 @@ class DriveOrganizerApp(ctk.CTk):
         total = len(self.store)
         programas = "1 programa" if total == 1 else f"{total} programas"
         dry_run = (
-            "PRUEBA EN SECO: ACTIVADA"
+            "MODO SIMULACIÓN: ACTIVADO"
             if self.settings.dry_run
-            else "PRUEBA EN SECO: DESACTIVADA"
+            else "MODO SIMULACIÓN: DESACTIVADO"
         )
         self._summary_label.configure(text=f"{programas}  ·  {dry_run}")
 

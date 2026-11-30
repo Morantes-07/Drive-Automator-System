@@ -349,9 +349,9 @@ class OrganizeTab(ctk.CTkFrame):
         dry_run = self._settings.dry_run
         self._dry_run_label.configure(
             text=(
-                "PRUEBA EN SECO: ACTIVADA"
+                "MODO SIMULACIÓN: ACTIVADO"
                 if dry_run
-                else "PRUEBA EN SECO: DESACTIVADA"
+                else "MODO SIMULACIÓN: DESACTIVADO"
             ),
             text_color=self._theme.color(
                 "warning" if dry_run else "success"

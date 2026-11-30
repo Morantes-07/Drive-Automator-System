@@ -12,10 +12,10 @@ from src.drive.drive_client import (
 )
 
 
-def test_fields_incluye_owners_parents_y_shared():
-    assert "owners" in FIELDS
+def test_fields_incluye_parents_y_shared():
     assert "parents" in FIELDS
     assert "shared" in FIELDS
+    assert "owners" not in FIELDS
 
 
 def test_list_folders_filtra_solo_carpetas_propias():

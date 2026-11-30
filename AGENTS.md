@@ -18,7 +18,7 @@
 - Run `python src/main.py`.
 - Commit, print, or log `credentials.json` or `token.json`.
 - Commit without asking for confirmation
-- Remove `owners` or `parents` from `FIELDS` in `drive_client.py` (it breaks `build_df`).
+- Remove `parents` from `FIELDS` in `drive_client.py` (it breaks the folder tree and `build_plan`).
 - Implement a function that is not covered by unit tests
 
 ## Architecture

@@ -1,6 +1,6 @@
 from googleapiclient.discovery import build
 
-FIELDS = "nextPageToken, files(id, name, mimeType, webViewLink, parents, shared, owners(displayName, emailAddress))" # Campos para obtener de los archivos de Drive
+FIELDS = "nextPageToken, files(id, name, mimeType, webViewLink, parents, shared)" # Campos para obtener de los archivos de Drive
 
 def get_service(creds):
     """Validar las credenciales. Las recibe como argumento"""

@@ -324,7 +324,7 @@ class OrganizeTab(ctk.CTkFrame):
         if not dry_run:
             confirmed = messagebox.askyesno(
                 "Desactivar la simulación",
-                "Vas a desactivar la prueba en seco.\n\n"
+                "Vas a desactivar el modo simulación.\n\n"
                 "Las próximas carpetas y movimientos se aplicarán de "
                 "verdad en Google Drive.\n\n"
                 "¿Quieres continuar?",
@@ -343,15 +343,15 @@ class OrganizeTab(ctk.CTkFrame):
             self._on_dry_run_change(dry_run)
 
     def _update_dry_run_display(self) -> None:
-        """Pinta el estado actual de la prueba en seco."""
+        """Pinta el estado actual del modo simulación."""
         if not hasattr(self, "_dry_run_label"):
             return
         dry_run = self._settings.dry_run
         self._dry_run_label.configure(
             text=(
-                "PRUEBA EN SECO: ACTIVADA"
+                "MODO SIMULACIÓN: ACTIVADO"
                 if dry_run
-                else "PRUEBA EN SECO: DESACTIVADA"
+                else "MODO SIMULACIÓN: DESACTIVADO"
             ),
             text_color=self._theme.color(
                 "warning" if dry_run else "success"

@@ -61,7 +61,7 @@ class AuthenticationCancelled(Exception):
 
 
 def default_auth_paths() -> AuthPaths:
-    """Rutas antiguas de la raíz, usadas por la CLI y los tests."""
+    """Rutas de respaldo de la raíz, usadas cuando no hay un perfil activo."""
     return AuthPaths(CREDENTIALS_FILE, TOKEN_FILE)
 
 

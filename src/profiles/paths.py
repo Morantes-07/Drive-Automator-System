@@ -7,7 +7,7 @@ import uuid
 from dataclasses import dataclass
 from pathlib import Path
 
-from src.utils.path_management import find_root_project
+from src.utils.path_management import user_data_directory
 
 #: Los ids se generan con ``uuid4().hex`` y se validan antes de usarlos en
 #: una ruta para impedir que un ``profiles.json`` manipulado escape de data/.
@@ -38,8 +38,8 @@ def validate_profile_id(profile_id: str) -> str:
 
 
 def default_data_directory() -> Path:
-    """Carpeta de datos de la aplicación dentro de la raíz del proyecto."""
-    return find_root_project() / "data"
+    """Carpeta escribible de datos de la aplicación."""
+    return user_data_directory()
 
 
 @dataclass(frozen=True, slots=True)

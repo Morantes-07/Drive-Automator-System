@@ -23,11 +23,11 @@ from google_auth_oauthlib.flow import InstalledAppFlow
 
 from src.authentication.browsers import SYSTEM_DEFAULT, BrowserOption
 from src.config import SCOPES
-from src.utils.path_management import find_root_project
+from src.utils.path_management import user_data_directory
 
-BASE_DIR = find_root_project()  # Obtiene la ruta de la raíz
-CREDENTIALS_FILE = BASE_DIR / "credentials.json"  # Guarda la info de credentials.json
-TOKEN_FILE = BASE_DIR / "token.json"  # Guarda la info de token.json
+DATA_DIR = user_data_directory()  # Carpeta escribible de la aplicación
+CREDENTIALS_FILE = DATA_DIR / "credentials.json"  # Respaldo heredado
+TOKEN_FILE = DATA_DIR / "token.json"  # Respaldo heredado
 
 #: Nombre con el que se registra el ejecutable elegido en ``webbrowser``.
 BROWSER_REGISTRY_NAME = "drive-automator"

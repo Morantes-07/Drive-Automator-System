@@ -1,8 +1,8 @@
 """Icono de la aplicación: ventana, barra de tareas e identidad del proceso.
 
-El recurso vive en la carpeta ``assets`` de la raíz del proyecto, así que la
-ruta se resuelve con ``find_root_project`` para que funcione tanto al ejecutar
-como módulo desde cualquier directorio como al abrir el proyecto desde un IDE.
+El recurso vive en la carpeta ``assets``. ``resource_path`` lo localiza tanto
+en desarrollo como dentro del ejecutable empaquetado, sin depender del
+directorio de trabajo.
 
 En Windows la barra de tareas agrupa los botones por ``AppUserModelID``. Sin
 una identidad propia, un proceso iniciado con ``python.exe`` muestra el icono
@@ -17,7 +17,7 @@ import sys
 import tkinter as tk
 from pathlib import Path
 
-from src.utils.path_management import find_root_project
+from src.utils.path_management import resource_path
 
 #: Identidad del proceso en la barra de tareas de Windows.
 APP_USER_MODEL_ID = "Esumer.OrganizadorDrive.1"
@@ -43,7 +43,7 @@ def set_app_user_model_id(app_id: str = APP_USER_MODEL_ID) -> bool:
 
 def icon_path() -> Path:
     """Devuelve la ruta al archivo ``.ico`` de la ventana."""
-    return find_root_project() / "assets" / ICON_FILENAME
+    return resource_path("assets", ICON_FILENAME)
 
 
 def apply_window_icon(window: tk.Tk | tk.Toplevel) -> bool:

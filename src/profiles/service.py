@@ -19,7 +19,7 @@ from src.authentication.auth import (
     refresh,
 )
 from src.drive.drive_client import get_service, get_user_profile
-from src.utils.path_management import find_root_project
+from src.utils.path_management import application_directory
 
 from .credentials import ClientSecretsInfo, read_client_secrets
 from .models import AccountProfile, now_iso
@@ -41,7 +41,7 @@ class AccountService:
         legacy_token: Path | None = None,
     ) -> None:
         self._store = store
-        base = find_root_project()
+        base = application_directory()
         self._legacy_credentials = (
             Path(legacy_credentials)
             if legacy_credentials is not None

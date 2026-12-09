@@ -4,6 +4,8 @@ Aplicación de escritorio para **clasificar y mover automáticamente archivos de
 
 La aplicación permite administrar **varias cuentas de Google**, cada una con sus propias credenciales, sesión, programas y patrones, y trabaja por defecto en **modo de simulación (dry run)**: primero muestra qué haría y solo mueve archivos cuando el usuario deshabilita ese modo antes de ejecutar.
 
+La aplicación se distribuye como **instalador de Windows** generado con Inno Setup a partir de la versión portable creada con PyInstaller.
+
 ---
 
 ## Características
@@ -26,15 +28,17 @@ La aplicación permite administrar **varias cuentas de Google**, cada una con su
 - **Creación automática de carpetas faltantes** y movimiento de los archivos.
 - **Modo simulación activado por defecto**, con confirmación explícita antes de ejecutar cambios reales. Después de una ejecución real, la aplicación vuelve sola al modo seguro.
 - **Procesos en segundo plano**: la autenticación, el escaneo y la organización no bloquean la interfaz.
+- **Distribución**: versión portable con PyInstaller e instalador con Inno Setup. La versión instalada guarda sus datos en `%LOCALAPPDATA%\DriveOrganizer`.
 
 ---
 
 ## Requisitos
 
-- **Windows** (la detección de navegadores usa el registro de Windows y la interfaz usa Tkinter).
-- **Python 3.14.7** (versión usada por el entorno del proyecto).
-- Un **proyecto de Google Cloud** con la API de Google Drive habilitada y un cliente OAuth de tipo **Aplicación de escritorio**. Opcionalmente, la API de Google Sheets
-- Permisos (Scopes) de Google Drive y opcionalmente Google Sheets:
+### Para usar la aplicación instalada
+
+- **Windows de 64 bits**.
+- Un **proyecto de Google Cloud** con las APIs de **Google Drive** y **Google Sheets** habilitadas, y un cliente OAuth de tipo **Aplicación de escritorio**.
+- Permisos (Scopes) de Google Drive y Google Sheets:
 
   ```python
   SCOPES = [
@@ -43,7 +47,31 @@ La aplicación permite administrar **varias cuentas de Google**, cada una con su
   ]
   ```
 
+- No se necesita Python ni instalar dependencias: el instalador incluye todo lo necesario.
+
+### Para desarrollar
+
+- **Windows de 64 bits** (la detección de navegadores usa el registro de Windows y la interfaz usa Tkinter).
+- **Python 3.14.7** (versión usada por el entorno del proyecto).
+- El mismo proyecto de Google Cloud y los mismos Scopes descritos arriba.
+
 > Si cambias `SCOPES` en `src/config.py`, elimina el `token.json` del perfil para forzar una nueva autorización.
+
+---
+
+## Instalación para usuario final
+
+El archivo que se distribuye es el instalador generado con Inno Setup:
+
+```text
+Output\OrganizadorDrive_Setup_1.0.exe
+```
+
+1. Ejecuta el instalador. Requiere permisos de administrador porque instala en `Program Files`.
+2. Abre **OrganizadorDrive** desde el menú Inicio o desde el acceso directo del escritorio.
+3. En el primer arranque, la aplicación crea su carpeta de datos en `%LOCALAPPDATA%\DriveOrganizer`.
+
+El instalador no incluye cuentas, tokens ni programas: esos datos se crean en el equipo del usuario. Desinstalar la aplicación **no elimina** `%LOCALAPPDATA%\DriveOrganizer`.
 
 ---
 
@@ -63,7 +91,7 @@ venv\Scripts\pip install -r requirements.txt
 ## Configuración de Google Cloud
 
 1. Crea un proyecto en [Google Cloud Console](https://console.cloud.google.com/).
-2. Habilita la **Google Drive API** (opcionalmente también **Google Sheets API** para posibles actualizaciones futuras).
+2. Habilita la **Google Drive API** y la **Google Sheets API**.
 3. Configura la pantalla de consentimiento OAuth y añade tu cuenta como usuario de prueba si el proyecto está en modo de prueba.
 4. Crea una credencial **ID de cliente OAuth → Aplicación de escritorio**.
 5. Descarga el JSON y guárdalo preferiblemente con la nomenclatura `credentials_{cuenta}.json` (NO es obligatorio).
@@ -74,23 +102,32 @@ El archivo debe tener la clave `installed` (cliente de escritorio). Los clientes
 
 ## Primer arranque y cuentas
 
-La aplicación puede trabajar de dos formas:
+### Importación automática de credenciales heredadas
 
-### Importación automática de las credenciales de la raíz
+En desarrollo y en modo portable, si todavía no existe ningún perfil y hay un `credentials.json` junto a la aplicación (la raíz del repositorio o la carpeta del ejecutable), al arrancar se importa como la cuenta **"Predeterminada"**. Si también existe un `token.json`, se copia para no tener que iniciar sesión de nuevo. Los archivos originales **nunca se modifican ni se eliminan**; se guardan copias administradas por la aplicación.
 
-Si todavía no existe ningún perfil y hay un `credentials.json` en la raíz del proyecto, al arrancar se importa como la cuenta **"Predeterminada"**. Si también existe un `token.json` en la raíz, se copia para no tener que iniciar sesión de nuevo. Los archivos originales **nunca se modifican ni se eliminan**, se guardan copias correspondientes internamente en la aplicación.
+En una instalación normal el ejecutable está en `Program Files`, así que la vía recomendada es importar la cuenta manualmente.
 
 ### Importación manual desde la pestaña Cuentas
 
 1. Abre la pestaña **Cuentas**.
-2. Importa un .json con las credenciales.
+2. Importa un `.json` con las credenciales.
 3. Pulsa **Conectar** y elige el navegador en el modal.
 4. Autoriza la cuenta en Google manualmente en el navegador.
 
-Cada cuenta se guarda en:
+La carpeta de datos depende del modo de ejecución:
+
+| Modo | Carpeta de datos |
+|---|---|
+| Desarrollo | `<raíz del repositorio>/data/` |
+| Instalado | `%LOCALAPPDATA%\DriveOrganizer\` |
+| Portable | `<carpeta del ejecutable>\data\` (requiere `portable.flag`) |
+| Personalizado | La ruta indicada en `DRIVE_ORGANIZER_DATA_DIR` |
+
+Cada cuenta se guarda dentro de esa carpeta:
 
 ```text
-data/
+<carpeta de datos>/
 ├── profiles.json
 └── profiles/
     └── <uuid>/
@@ -99,15 +136,27 @@ data/
         └── programs.json
 ```
 
-`data/profiles.json` solo contiene metadatos (nombre, correo, proyecto, fechas); nunca incluye secretos.
+`profiles.json` solo contiene metadatos (nombre, correo, proyecto, fechas); nunca incluye secretos.
 
 ---
 
 ## Uso
 
+### Aplicación instalada
+
+Abre **OrganizadorDrive** desde el menú Inicio o ejecuta:
+
+```bat
+"%ProgramFiles%\OrganizadorDrive\OrganizadorDrive.exe"
+```
+
+### Desde el código fuente
+
 ```bat
 venv\Scripts\python -m src.main
 ```
+
+Los pasos de uso son los mismos en ambos casos:
 
 1. **Cuentas**: importa y conecta la cuenta que quieras usar.
 2. **Gestión de programas**: define cada programa con:
@@ -219,7 +268,12 @@ Drive-Automator-System/
 │       └── json_io.py          # Lectura/escritura JSON segura
 ├── tests/                      # Suite de pytest
 ├── assets/                     # Iconos
-├── data/                       # Datos de cuentas (ignorado por git)
+├── OrganizadorDrive.spec      # Build portable con PyInstaller
+├── OrganizadorDrive_Setup.iss # Instalador con Inno Setup
+├── build/                     # Temporales de PyInstaller (ignorado por git)
+├── dist/                      # Build portable (ignorado por git)
+├── Output/                    # Instalador generado (ignorado por git)
+├── data/                      # Datos en desarrollo (ignorado por git)
 ├── AGENTS.md                   # Reglas para agentes y colaboradores
 └── requirements.txt
 ```
@@ -229,7 +283,9 @@ Drive-Automator-System/
 ## Datos y seguridad
 
 - `credentials.json` y `token.json` **nunca deben commitearse**; están en `.gitignore`.
-- `data/` está excluido de git porque contiene tokens y credenciales por cuenta.
+- En desarrollo, `data/` está excluido de git porque contiene tokens y credenciales por cuenta.
+- En una instalación normal los datos viven en `%LOCALAPPDATA%\DriveOrganizer`, fuera de la carpeta de instalación; el instalador no los incluye.
+- Desinstalar la aplicación no elimina la carpeta de datos del usuario.
 - Los archivos originales que el usuario importa no se modifican ni se eliminan.
 - La escritura de JSON es atómica y los archivos corruptos se respaldan antes de continuar.
 - No se registran contenidos de credenciales ni tokens en logs.
@@ -242,14 +298,69 @@ Drive-Automator-System/
 venv\Scripts\python -m pytest
 ```
 
-La suite cubre autenticación, perfiles, programas, patrones, árbol de carpetas, tipos de archivo, planificación, ejecución y componentes de la interfaz (451 casos al escribir este README).
+La suite cubre autenticación, perfiles, programas, patrones, árbol de carpetas, tipos de archivo, planificación, ejecución y componentes de la interfaz (462 casos al escribir este README).
+
+---
+
+## Empaquetado y distribución
+
+El flujo de release tiene dos etapas:
+
+1. Crear la **versión portable** con PyInstaller.
+2. Empaquetar esa carpeta con Inno Setup para generar el **instalador** que se distribuye.
+
+### 1. Versión portable con PyInstaller
+
+Desde la raíz del repositorio:
+
+```bat
+venv\Scripts\pyinstaller --noconfirm OrganizadorDrive.spec
+```
+
+El resultado queda en:
+
+```text
+dist\OrganizadorDrive\
+├── OrganizadorDrive.exe
+└── _internal\
+    ├── assets\
+    └── ...
+```
+
+> Es un build *one-folder*: el ejecutable necesita la carpeta `_internal`. No distribuyas el `.exe` por separado.
+
+`OrganizadorDrive.spec` incluye `assets/` en el paquete y usa el icono de la aplicación.
+
+### 2. Instalador con Inno Setup
+
+Con la versión portable ya generada, compila el script:
+
+```bat
+iscc OrganizadorDrive_Setup.iss
+```
+
+También puedes abrir `OrganizadorDrive_Setup.iss` con **Inno Setup Compiler** y pulsar *Compile*.
+
+El instalador se genera en:
+
+```text
+Output\OrganizadorDrive_Setup_1.0.exe
+```
+
+Ese archivo es el que se distribuye. El script toma los archivos de `dist\OrganizadorDrive\`, instala en `Program Files` y crea los accesos directos del menú Inicio y, opcionalmente, del escritorio.
+
+### Artefactos ignorados por git
+
+`build/`, `dist/` y `Output/` son salidas de compilación y no se versionan. Los archivos que sí se versionan son `OrganizadorDrive.spec` y `OrganizadorDrive_Setup.iss`.
 
 ---
 
 ## Limitaciones y trabajo pendiente
 
 - Los archivos **ambiguos** no se resuelven automáticamente: se reportan para que el usuario ajuste los patrones.
-- La aplicación está pensada para **Windows**; la detección de navegadores depende del registro y de rutas típicas de instalación.
+- La aplicación está pensada para **Windows de 64 bits**; la detección de navegadores depende del registro y de rutas típicas de instalación.
+- El instalador no está firmado digitalmente, por lo que Windows SmartScreen puede mostrar una advertencia.
+- Al desinstalar se conservan los datos de `%LOCALAPPDATA%\DriveOrganizer`.
 
 ---
 
@@ -260,3 +371,5 @@ La suite cubre autenticación, perfiles, programas, patrones, árbol de carpetas
 - Cada función nueva debe estar cubierta por pruebas en `tests/`.
 - No hagas commit sin confirmación.
 - Ejecuta la aplicación y las pruebas como módulo (`-m src.main`, `-m pytest`).
+- Si agregas recursos en `assets/`, actualízalos en `datas` de `OrganizadorDrive.spec`.
+- Antes de una release, genera la versión portable y el instalador, y prueba el ejecutable resultante.

@@ -72,7 +72,7 @@ class DriveOrganizerApp(ctk.CTk):
             )
             self.accounts = AccountService(self.profiles)
 
-        self.title("Organizador de Drive")
+        self.title("Organizador De Archivos de Drive")
         self._apply_window_geometry()
         self.minsize(*WINDOW_MIN_SIZE)
         self.configure(fg_color=theme.color("window"))
@@ -115,7 +115,7 @@ class DriveOrganizerApp(ctk.CTk):
 
         ctk.CTkLabel(
             header,
-            text="Organizador de Drive",
+            text="ODAE",
             font=theme.font(24, "bold"),
             text_color=theme.color("text"),
             anchor="w",

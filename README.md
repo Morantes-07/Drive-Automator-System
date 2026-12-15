@@ -64,11 +64,11 @@ La aplicación se distribuye como **instalador de Windows** generado con Inno Se
 El archivo que se distribuye es el instalador generado con Inno Setup:
 
 ```text
-Output\OrganizadorDrive_Setup_1.0.exe
+Output\ODAE_Setup_1.0.exe
 ```
 
 1. Ejecuta el instalador. Requiere permisos de administrador porque instala en `Program Files`.
-2. Abre **OrganizadorDrive** desde el menú Inicio o desde el acceso directo del escritorio.
+2. Abre **ODAE** desde el menú Inicio o desde el acceso directo del escritorio.
 3. En el primer arranque, la aplicación crea su carpeta de datos en `%LOCALAPPDATA%\DriveOrganizer`.
 
 El instalador no incluye cuentas, tokens ni programas: esos datos se crean en el equipo del usuario. Desinstalar la aplicación **no elimina** `%LOCALAPPDATA%\DriveOrganizer`.
@@ -144,10 +144,10 @@ Cada cuenta se guarda dentro de esa carpeta:
 
 ### Aplicación instalada
 
-Abre **OrganizadorDrive** desde el menú Inicio o ejecuta:
+Abre **ODAE** desde el menú Inicio o ejecuta:
 
 ```bat
-"%ProgramFiles%\OrganizadorDrive\OrganizadorDrive.exe"
+"%ProgramFiles%\ODAE\ODAE.exe"
 ```
 
 ### Desde el código fuente
@@ -268,8 +268,8 @@ Drive-Automator-System/
 │       └── json_io.py          # Lectura/escritura JSON segura
 ├── tests/                      # Suite de pytest
 ├── assets/                     # Iconos
-├── OrganizadorDrive.spec      # Build portable con PyInstaller
-├── OrganizadorDrive_Setup.iss # Instalador con Inno Setup
+├── ODAE.spec      # Build portable con PyInstaller
+├── ODAE_Setup.iss # Instalador con Inno Setup
 ├── build/                     # Temporales de PyInstaller (ignorado por git)
 ├── dist/                      # Build portable (ignorado por git)
 ├── Output/                    # Instalador generado (ignorado por git)
@@ -314,14 +314,14 @@ El flujo de release tiene dos etapas:
 Desde la raíz del repositorio:
 
 ```bat
-venv\Scripts\pyinstaller --noconfirm OrganizadorDrive.spec
+venv\Scripts\pyinstaller --noconfirm ODAE.spec
 ```
 
 El resultado queda en:
 
 ```text
-dist\OrganizadorDrive\
-├── OrganizadorDrive.exe
+dist\ODAE\
+├── ODAE.exe
 └── _internal\
     ├── assets\
     └── ...
@@ -329,29 +329,29 @@ dist\OrganizadorDrive\
 
 > Es un build *one-folder*: el ejecutable necesita la carpeta `_internal`. No distribuyas el `.exe` por separado.
 
-`OrganizadorDrive.spec` incluye `assets/` en el paquete y usa el icono de la aplicación.
+`ODAE.spec` incluye `assets/` en el paquete y usa el icono de la aplicación.
 
 ### 2. Instalador con Inno Setup
 
 Con la versión portable ya generada, compila el script:
 
 ```bat
-iscc OrganizadorDrive_Setup.iss
+iscc ODAE_Setup.iss
 ```
 
-También puedes abrir `OrganizadorDrive_Setup.iss` con **Inno Setup Compiler** y pulsar *Compile*.
+También puedes abrir `ODAE_Setup.iss` con **Inno Setup Compiler** y pulsar *Compile*.
 
 El instalador se genera en:
 
 ```text
-Output\OrganizadorDrive_Setup_1.0.exe
+Output\ODAE_Setup_1.0.exe
 ```
 
-Ese archivo es el que se distribuye. El script toma los archivos de `dist\OrganizadorDrive\`, instala en `Program Files` y crea los accesos directos del menú Inicio y, opcionalmente, del escritorio.
+Ese archivo es el que se distribuye. El script toma los archivos de `dist\ODAE\`, instala en `Program Files` y crea los accesos directos del menú Inicio y, opcionalmente, del escritorio.
 
 ### Artefactos ignorados por git
 
-`build/`, `dist/` y `Output/` son salidas de compilación y no se versionan. Los archivos que sí se versionan son `OrganizadorDrive.spec` y `OrganizadorDrive_Setup.iss`.
+`build/`, `dist/` y `Output/` son salidas de compilación y no se versionan. Los archivos que sí se versionan son `ODAE.spec` y `ODAE_Setup.iss`.
 
 ---
 
@@ -371,5 +371,5 @@ Ese archivo es el que se distribuye. El script toma los archivos de `dist\Organi
 - Cada función nueva debe estar cubierta por pruebas en `tests/`.
 - No hagas commit sin confirmación.
 - Ejecuta la aplicación y las pruebas como módulo (`-m src.main`, `-m pytest`).
-- Si agregas recursos en `assets/`, actualízalos en `datas` de `OrganizadorDrive.spec`.
+- Si agregas recursos en `assets/`, actualízalos en `datas` de `ODAE.spec`.
 - Antes de una release, genera la versión portable y el instalador, y prueba el ejecutable resultante.

@@ -20,7 +20,7 @@ from pathlib import Path
 from src.utils.path_management import resource_path
 
 #: Identidad del proceso en la barra de tareas de Windows.
-APP_USER_MODEL_ID = "Esumer.OrganizadorDrive.1"
+APP_USER_MODEL_ID = "Esumer.ODAE.1"
 
 #: Nombre del recurso dentro de ``assets``.
 ICON_FILENAME = "flavicon_esumer.ico"
